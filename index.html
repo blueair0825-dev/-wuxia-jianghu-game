@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
-<script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.3/dist/mqtt.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.3/dist/mqtt.min.js" defer></script>
 <style>
   button,[role="button"]{min-height:2.25rem}
   body{padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
@@ -483,7 +483,7 @@
       </button>
       <button type="button" class="mode-card" id="mode-party">
         <h3>🥢 多人組隊（AI 隊友）</h3>
-        <p>你帶兩位其他門派的 AI 隊友圍攻韓魁（氣血 240）：點穴接力、掩護、傳功全都在。隊友會自動補上你沒選的門派，不重複。</p>
+        <p>你帶兩位其他門派的 AI 隊友圍攻韓魁（氣血 300）：點穴接力、掩護、傳功全都在。隊友會自動補上你沒選的門派，不重複。</p>
       </button>
     </div>
 
@@ -515,7 +515,7 @@
       <ul>
         <li><b>只有兩條資源：氣血與架勢。</b>架勢取代內力——放重招耗架勢、防禦擋招耗架勢，快招命中、調息、隊友傳功才能回。架勢歸零就破防：踉蹌持續到下一回合結束，期間不能防禦、無法行動，你有完整一回合可以補上重擊。</li>
         <li><b>先讀意圖，再出招。</b>韓魁每回合先預告：要打誰、是不是在蓄力重擊、還是擺出防禦。蓄力中的他怕快招打斷，也怕點穴與獅子吼。</li>
-        <li><b>每派一條專屬進度條。</b>丐幫疊連擊（快招每回合 +2 層，普通攻擊打中只減 1 層、五層以上霸體不斷，重擊打中才清零）；少林攢怒目（挨打與成功防禦累積，金剛掌消耗）；武當攢借力（卸力接招累積，攬雀尾消耗）；唐門疊毒層（每層每回合 4 點毒傷，催命毒霧翻倍、萬毒歸宗爆發）；華山不攢自己——他磨的是韓魁的架勢。</li>
+        <li><b>每派一條專屬進度條。</b>丐幫疊連擊（快招每回合 +3 層，普通攻擊打中只減 1 層、五層以上霸體不斷，重擊打中才清零）；少林攢怒目（挨打與成功防禦累積，金剛掌消耗）；武當攢借力（卸力接招累積，攬雀尾消耗）；唐門疊毒層（每層每回合 5 點毒傷，催命毒霧翻倍、萬毒歸宗爆發）；華山不攢自己——他磨的是韓魁的架勢。</li>
         <li><b>每派四招專屬、守招也各有個性。</b>快、重、奇、絕各司其職：重招是日常收割、絕招改變規則或翻盤，奇招做防禦做不到的主動佈局。守招也不同：少林金鐘罩反震、武當卸力（重擊卸七成）、唐門煙霧閃避（躲開回架勢、沒躲開吃全傷）、丐幫格擋保連擊、華山格擋最耗架勢。</li>
         <li><b>連攜是加分（多人模式）。</b>唐門點穴讓你回架勢翻倍；少林掩護保住你的節奏；武當隊友會替你傳功補架勢；你也能傳功給隊友——傳 30 過去只剩 21，每回合限一次。</li>
         <li><b>聲音是合成的。</b>按下開戰後才會啟動音訊：熱血 BGM 即時合成，各門派武器聲一聽就分得出——丐幫是棒子敲擊、華山是刀劍揮砍破空、少林是拳掌悶響、唐門是暗器咻聲、武當是柔和劍氣，韓魁的大刀重砍另有沉重劈風聲；命中、格擋、破防也各有對應音效。自由江湖裡的快戰與強敵戰同樣有聲，靜音開關在戰鬥畫面右下與江湖畫面右上。</li>
@@ -680,14 +680,14 @@ function drawChibi(cv, cfg){
 
 /* ================= 門派與隊友定義 ================= */
 var SECTS = {
-  gai:{ name:"丐幫", style:"纏 · 連擊滾雪球", hp:64, maxSt:100, st0:60,
-    fastName:"打狗棒法", fastSub:"連打 3 下，每回合連擊 +2，傷害與回架勢隨連擊成長",
+  gai:{ name:"丐幫", style:"纏 · 連擊滾雪球", hp:70, maxSt:100, st0:60,
+    fastName:"打狗棒法", fastSub:"連打 3 下，每回合連擊 +3，傷害與回架勢隨連擊成長",
     heavyName:"天下無狗", heavyCost:30, heavySub:"消耗全部連擊換傷害——疊越高越痛的日常收割",
     trickName:"棒打雙犬", trickCost:10, trickCD:3, trickSub:"連擊加速：一口氣 +4 層連擊，衝向節奏霸體",
     ultName:"降龍十八掌", ultCost:20, ultCD:5, ultSub:"依連擊爆發（不消耗連擊），之後 3 回合連擊不清零",
     guardName:"棒法格擋", guardSub:"擋普通攻擊耗架勢 12、重擊耗 26；擋下保連擊不中斷",
     breatheName:"調息", breatheGain:38,
-    desc:"纏。打狗棒法每回合連擊 +2，韓魁普通攻擊打中只減 1 層，五層以上節奏霸體不斷；只有重擊與控制能清零。防禦擋下保連擊，天下無狗收割、降龍十八掌翻盤。" },
+    desc:"纏。打狗棒法每回合連擊 +3，韓魁普通攻擊打中只減 1 層，五層以上節奏霸體不斷；只有重擊與控制能清零。防禦擋下保連擊，天下無狗收割、降龍十八掌翻盤。" },
   shao:{ name:"少林", style:"鎮 · 硬坦反震", hp:92, maxSt:130, st0:80,
     fastName:"羅漢拳", fastSub:"沉穩兩拳，命中回架勢 8；自己架勢越高拳越重，韓魁防禦時磨架勢加倍",
     heavyName:"大力金剛掌", heavyCost:35, heavySub:"消耗全部怒目增傷——韓魁打你越兇，這一掌越痛",
@@ -704,20 +704,20 @@ var SECTS = {
     guardName:"劍勢格擋", guardSub:"華山的弱項：擋招耗架勢 16／32，比別派都貴",
     breatheName:"調息", breatheGain:38,
     desc:"破。每劍磨架勢冠絕五派，但自己回架勢最差、人也最脆。快速磨出破防、破雲劍收割，獨孤九劍看意圖出招；一波帶不走，就會陷入虛弱。" },
-  tang:{ name:"唐門", style:"蝕 · 毒層耗血", hp:52, maxSt:85, st0:50,
+  tang:{ name:"唐門", style:"蝕 · 毒層耗血", hp:58, maxSt:85, st0:50,
     fastName:"袖裡箭", fastSub:"暗器無視防禦減傷，上毒 1 層（韓魁防禦時 2 層）；毒滿 10 層改為直接傷害",
     heavyName:"催命毒霧", heavyCost:30, heavyCD:3, heavySub:"毒層翻倍（上限 10 層）——毒疊得越深，翻倍越賺",
     trickName:"點穴", trickCost:25, trickCD:4, trickSub:"定身韓魁一回合、取消蓄力；你下回合回架勢翻倍。用越多次，韓魁抗性越高（冷卻越長）",
     ultName:"萬毒歸宗", ultCost:0, ultCD:4, ultSub:"需毒 2 層以上：消耗全部毒層大爆發收割",
-    guardName:"煙霧閃避", guardSub:"賭閃避：55% 完全躲開並回架勢 10；沒躲開就吃全傷",
+    guardName:"煙霧閃避", guardSub:"賭閃避：65% 完全躲開並回架勢 10；沒躲開就吃全傷",
     breatheName:"調息", breatheGain:38,
-    desc:"蝕。完全不磨架勢，靠毒層耗血：每層毒每回合 4 點、無視防禦。袖裡箭上毒、催命毒霧翻倍、萬毒歸宗收割，點穴留給蓄力。開局慢熱，身子最脆，靠煙霧閃避保命。" },
+    desc:"蝕。完全不磨架勢，靠毒層耗血：每層毒每回合 5 點、無視防禦。袖裡箭上毒、催命毒霧翻倍、萬毒歸宗收割，點穴留給蓄力。開局慢熱，身子最脆，靠煙霧閃避保命。" },
   wu:{ name:"武當", style:"卸 · 借力軟坦", hp:76, maxSt:100, st0:60,
     fastName:"太極劍", fastSub:"劍圈連綿，傷害低、回架勢 12（黏字訣期間加倍）",
     heavyName:"攬雀尾", heavyCost:25, heavySub:"消耗全部借力：每層增傷並無視防禦；借力 3 層以上附帶大量磨架勢",
     trickName:"黏字訣", trickCost:10, trickCD:4, trickSub:"標記韓魁 3 回合：他傷害降低、你卸力多借 1 層、太極劍回架勢加倍",
     ultName:"太極生兩儀", ultCost:20, ultCD:5, ultSub:"開啟先依借力造成一次傷害；3 回合卸力加倍、借力無上限、韓魁打你反傷自己",
-    guardName:"卸力", guardSub:"普通攻擊卸四成、重擊卸七成；耗架勢極少，成功回架勢並累積借力（普通 +1／重擊 +2）",
+    guardName:"卸力", guardSub:"普通攻擊卸四成、重擊卸七成；耗架勢極少，成功回架勢並累積借力（普通 +2／重擊 +3）",
     breatheName:"調息", breatheGain:38,
     desc:"卸。軟坦：不硬擋、不反震，卸力讓敵人有力使不出——韓魁打得越重，你借力攢越快，攬雀尾反打越痛。組隊能黏住敵人護隊友，單挑借力全轉輸出。怕點穴與下毒這種不講力道的手段。" }
 };
@@ -1042,13 +1042,17 @@ function freshState(){
   var s = SECTS[selSect];
   var solo = selMode === "solo";
   var allies = alliesFor(selSect);
+  /* 從自由江湖進來的戰鬥：沿用探索時的氣血與磨利兵器，不再免費回滿 */
+  var inMap = (typeof fromMap!=="undefined" && fromMap && typeof E!=="undefined" && E);
+  var startHp = inMap ? Math.max(1, Math.min(s.hp, Math.round(E.hp))) : s.hp;
   var st = {
     mode: selMode, sect: selSect,
     round:1, busy:true, over:false, passedThisRound:false,
-    you:{ name:"無名俠客", sect:selSect, hp:s.hp, maxHp:s.hp, st:s.st0, maxSt:s.maxSt, combo:0,
+    sharpened: !!(inMap && E.sharpened),
+    you:{ name:"無名俠客", sect:selSect, hp:startHp, maxHp:s.hp, st:s.st0, maxSt:s.maxSt, combo:0,
           rage:0, borrowPts:0, trickCD:0, ultCD:0, heavyCD:0, ultBuff:0, twoYi:0, acupUses:0,
           guarding:false, breathing:false, alive:true },
-    boss:{ name:"韓魁", hp: solo?150:240, maxHp: solo?150:240, st:100, maxSt:100,
+    boss:{ name:"韓魁", hp: solo?150:300, maxHp: solo?150:300, st:100, maxSt:100,
            poisonLayers:0, mark:0, roar:0, taunt:false, stun:false, broken:false, brokenRounds:0, raged:false, guarding:false, charging:false, chargeTarget:null },
     intent:null, doubleGain:false
   };
@@ -1204,8 +1208,10 @@ function renderPlates(){
 }
 
 /* ================= 傷害結算 ================= */
+var SHARP_ONCE = 0;   /* 磨利兵器：每次出手只加成第一擊，避免多段招式被放大 */
 function hurtBoss(dmg, stDmg, opts){
   opts = opts || {};
+  if(SHARP_ONCE > 0){ dmg += SHARP_ONCE; SHARP_ONCE = 0; }
   var boss = B.boss;
   if(boss.guarding && !boss.broken && !opts.noGuardCut) dmg = Math.max(1, Math.round(dmg/2));
   if(boss.broken) dmg = dmg*2;
@@ -1272,7 +1278,7 @@ function hurtYou(rawDmg, isHeavy){
   var dealt = rawDmg, note = "";
   if(you.guarding && B.sect==="tang"){
     /* 煙霧閃避：賭一把 */
-    if(Math.random() < 0.55){
+    if(Math.random() < 0.65){
       dealt = 0;
       var dg = Math.min(10, you.maxSt - you.st); you.st += dg;
       Snd.breathe();
@@ -1292,7 +1298,7 @@ function hurtYou(rawDmg, isHeavy){
       dealt = Math.max(1, Math.round(rawDmg*keep));
       var back = Math.min(8, you.maxSt - you.st); you.st += back;
       var cap = you.twoYi>0 ? 99 : 5;
-      var bgain = (isHeavy?2:1) + (B.boss.mark>0?1:0);
+      var bgain = (isHeavy?3:2) + (B.boss.mark>0?1:0);
       var before = you.borrowPts;
       you.borrowPts = Math.min(cap, you.borrowPts + bgain);
       Snd.guardHit();
@@ -1320,7 +1326,7 @@ function hurtYou(rawDmg, isHeavy){
       note = "防禦擋下大半，耗架勢 "+cost+"。";
       if(B.sect==="shao"){
         var rb = Math.min(2, you.maxSt - you.st); you.st += rb;
-        you.rage = Math.min(5, you.rage + 1);
+        you.rage = Math.min(3, you.rage + 1);
         var rf = Math.max(1, Math.round(rawDmg*0.3));
         var rr = hurtBoss(rf, isHeavy?10:6);
         note += " 金鐘罩回架勢 "+rb+"、怒目 +1（×"+you.rage+"），反震韓魁 <b>"+rr.dealt+"</b> 點傷害、磨架勢 "+(isHeavy?10:6)+"。";
@@ -1337,11 +1343,11 @@ function hurtYou(rawDmg, isHeavy){
     dealt = Math.round(rawDmg*1.25);
     Snd.hurt();
     note = (B.sect==="shao" ? "禪定中無從防備，挨了重手。" : "調息中無從防備，挨了重手。") + comboHitNote(you, isHeavy);
-    if(B.sect==="shao"){ you.rage = Math.min(5, you.rage+1); note += " 怒目 +1（×"+you.rage+"）。"; }
+    if(B.sect==="shao"){ you.rage = Math.min(3, you.rage+1); note += " 怒目 +1（×"+you.rage+"）。"; }
   } else {
     Snd.hurt();
     note = "沒防住。" + comboHitNote(you, isHeavy);
-    if(B.sect==="shao"){ you.rage = Math.min(5, you.rage+1); note += " 挨打累積怒目 +1（×"+you.rage+"）。"; }
+    if(B.sect==="shao"){ you.rage = Math.min(3, you.rage+1); note += " 挨打累積怒目 +1（×"+you.rage+"）。"; }
     if(B.sect==="wu" && you.twoYi>0 && dealt>0){
       var rf9 = Math.max(1, Math.round(rawDmg*0.4));
       var rr9 = hurtBoss(rf9, 0);
@@ -1388,6 +1394,10 @@ function showCommands(){
     var passDis = (B.passedThisRound || you.st < 30) ? " disabled" : "";
     html += '<button type="button" class="cmd-btn wide" data-cmd="pass"'+passDis+'>傳功給隊友<span class="sub">傳出架勢 30，對方收到 21 · 每回合限一次'+(B.passedThisRound?"（本回合已傳）":(you.st<30?"（架勢不足 30）":""))+'</span></button>';
   }
+  if(typeof fromMap!=="undefined" && fromMap && typeof E!=="undefined" && E){
+    var potDis = (E.potions<=0 || !you.alive || you.hp>=you.maxHp) ? " disabled" : "";
+    html += '<button type="button" class="cmd-btn wide" data-cmd="potion"'+potDis+'>使用金創藥（回 30 氣血）<span class="sub">剩 '+E.potions+' 瓶 · 本回合用藥就不出手'+(E.potions<=0?"（已用完）":(you.hp>=you.maxHp?"（氣血已滿）":""))+'</span></button>';
+  }
   $("cmd-grid").innerHTML = html;
   Array.prototype.forEach.call($("cmd-grid").querySelectorAll("[data-cmd]"), function(b){
     b.addEventListener("click", function(){
@@ -1399,6 +1409,7 @@ function showCommands(){
       else if(c==="guard") doGuard();
       else if(c==="breathe") doBreathe();
       else if(c==="pass") showPassMenu();
+      else if(c==="potion") doPotion();
     });
   });
 }
@@ -1436,6 +1447,7 @@ function maybeInterrupt(logArr){
 }
 async function doFast(){
   if(B.busy) return; B.busy = true; lockCmds();
+  SHARP_ONCE = B.sharpened ? 3 : 0;
   var you = B.you, boss = B.boss, sect = B.sect, s = SECTS[sect];
   var dbl = B.doubleGain; B.doubleGain = false;
   var logs = [], totalDmg = 0, totalSt = 0, broke = false, gain = 0, hits = 0;
@@ -1450,8 +1462,8 @@ async function doFast(){
       anim("fig-boss","hit"); renderPlates(); await sleep(280);
     }
     gain = 7 + you.combo; if(dbl) gain *= 2;
-    you.combo = Math.min(10, you.combo + 2);
-    logs.push("連打 "+hits+" 下，共 <b>"+totalDmg+"</b> 點傷害、磨掉韓魁架勢 "+totalSt+"，回架勢 <b>"+gain+"</b>，連擊 <b>+2</b>（×"+you.combo+(you.combo>=5?"，節奏霸體！":"")+"）。");
+    you.combo = Math.min(10, you.combo + 3);
+    logs.push("連打 "+hits+" 下，共 <b>"+totalDmg+"</b> 點傷害、磨掉韓魁架勢 "+totalSt+"，回架勢 <b>"+gain+"</b>，連擊 <b>+3</b>（×"+you.combo+(you.combo>=5?"，節奏霸體！":"")+"）。");
     maybeInterrupt(logs);
   } else if(sect==="shao"){
     var stMul = 1 + (you.st/you.maxSt)*0.35;
@@ -1494,7 +1506,7 @@ async function doFast(){
         pNote = "毒已滿 10 層，新毒化作直接傷害 <b>"+pd.dealt+"</b> 點。";
       } else {
         boss.poisonLayers = Math.min(10, boss.poisonLayers + addP);
-        pNote = "箭頭淬毒——毒 <b>+"+addP+" 層</b>（共 "+boss.poisonLayers+" 層，每回合 "+(boss.poisonLayers*4)+" 點毒傷）。";
+        pNote = "箭頭淬毒——毒 <b>+"+addP+" 層</b>（共 "+boss.poisonLayers+" 層，每回合 "+(boss.poisonLayers*5)+" 點毒傷）。";
       }
     }
     gain = dbl ? 16 : 8;
@@ -1521,6 +1533,7 @@ async function doFast(){
 async function doHeavy(){
   var s = SECTS[B.sect];
   if(B.busy || B.you.st < s.heavyCost || B.you.heavyCD>0) return; B.busy = true; lockCmds();
+  SHARP_ONCE = B.sharpened ? 3 : 0;
   B.doubleGain = false;
   var you = B.you, boss = B.boss, sect = B.sect;
   you.st -= s.heavyCost;
@@ -1548,7 +1561,7 @@ async function doHeavy(){
       if(boss.poisonLayers>0){
         var beforeL = boss.poisonLayers;
         boss.poisonLayers = Math.min(10, boss.poisonLayers*2);
-        extra = " 毒霧灌入經脈——毒層 <b>"+beforeL+" → "+boss.poisonLayers+"</b>（每回合 "+(boss.poisonLayers*4)+" 點毒傷）！疊得越深，翻得越賺。";
+        extra = " 毒霧灌入經脈——毒層 <b>"+beforeL+" → "+boss.poisonLayers+"</b>（每回合 "+(boss.poisonLayers*5)+" 點毒傷）！疊得越深，翻得越賺。";
       } else {
         boss.poisonLayers = 2;
         extra = " 韓魁身上本無毒，毒霧先鋪上 <b>2 層</b>底毒。";
@@ -1570,6 +1583,7 @@ async function doTrick(){
   if(B.busy || B.you.st < s.trickCost || B.you.trickCD>0) return;
   if(typeof fromMap!=="undefined" && fromMap && typeof E!=="undefined" && E && !E.book) return;
   B.busy = true; lockCmds();
+  SHARP_ONCE = B.sharpened ? 3 : 0;
   B.doubleGain = false;
   var you = B.you, boss = B.boss, sect = B.sect;
   you.st -= s.trickCost;
@@ -1590,7 +1604,7 @@ async function doTrick(){
     msg = "棒影分襲兩路，共 <b>"+tot+"</b> 點傷害，連擊一口氣 <b>+4</b>（×"+you.combo+(you.combo>=5?"，節奏霸體成形！":"")+"），回架勢 6。防禦是保節奏，這招是衝節奏。";
   } else if(sect==="shao"){
     you.trickCD = s.trickCD;
-    you.rage = Math.min(5, you.rage + 1);
+    you.rage = Math.min(3, you.rage + 1);
     boss.roar = 1; boss.taunt = true;
     var brokeCharge = false;
     if(boss.charging){ boss.charging = false; boss.chargeTarget = null; B.intent = { type:"attack", target:"you" }; brokeCharge = true; }
@@ -1623,6 +1637,7 @@ async function doTrick(){
 async function doUlt(){
   var s = SECTS[B.sect];
   if(B.busy || ultGate()) return; B.busy = true; lockCmds();
+  SHARP_ONCE = B.sharpened ? 3 : 0;
   B.doubleGain = false;
   var you = B.you, boss = B.boss, sect = B.sect;
   you.st -= s.ultCost;
@@ -1696,6 +1711,21 @@ async function doBreathe(){
     extra = " 主動停手，連擊減半（×"+you.combo+"）。";
   }
   blogPush("你 · "+s.breatheName, "收勢"+s.breatheName+"，回復架勢 <b>"+gain+"</b>。但這一回合你門戶大開——韓魁若衝你來，會挨得很痛。"+extra);
+  renderPlates(); await sleep(420);
+  await afterYou();
+}
+async function doPotion(){
+  if(B.busy) return;
+  if(typeof fromMap==="undefined" || !fromMap || typeof E==="undefined" || !E) return;
+  if(E.potions<=0 || !B.you.alive) return;
+  B.busy = true; lockCmds();
+  B.doubleGain = false;
+  var you = B.you;
+  E.potions--;
+  var heal = Math.min(30, you.maxHp - you.hp);
+  you.hp += heal;
+  Snd.breathe();
+  blogPush("你 · 金創藥", "你撒上金創藥，傷口一陣清涼——回復氣血 <b>"+heal+"</b>（剩 "+E.potions+" 瓶）。這一回合你門戶大開。");
   renderPlates(); await sleep(420);
   await afterYou();
 }
@@ -1847,7 +1877,7 @@ async function bossAct(){
   var boss = B.boss;
   if(boss.hp <= 0) return;
   if(boss.poisonLayers > 0){
-    var tick = boss.poisonLayers * 4;
+    var tick = boss.poisonLayers * 5;
     boss.hp -= tick;
     Snd.poison();
     blogPush("毒發", "韓魁身上 "+boss.poisonLayers+" 層毒發作，受到 <b>"+tick+"</b> 點傷害（毒傷無視防禦）。");
@@ -1920,6 +1950,7 @@ async function bossAct(){
 
 /* ================= 回合流程 ================= */
 async function afterYou(){
+  SHARP_ONCE = 0;
   await alliesAct();
   if(await checkEnd()) return;
   B.boss.guarding = false;
@@ -2526,9 +2557,10 @@ setEvent("你在客棧睡了個飽覺，又吃了碗熱湯麵——氣血全復�
 });
 if(!E.task){
 add("看布告欄 · 接任務", false, function(){
-var t = TASK_POOL[irnd(0, TASK_POOL.length-1)];
+var pool = TASK_POOL.filter(function(x){ return !(x.id==="bandit" && E.cleared["2,0"] && E.cleared["2,1"]); });
+var t = pool[irnd(0, pool.length-1)];
 E.task = { id:t.id, label:t.label, detail:t.detail, need:t.need, reward:t.reward, fame:t.fame, prog:0, got:false};
-setEvent("布告欄上新貼了一張：<b></b>"+t.detail+"。賞銀 "+t.reward+" 兩。揭了榜，就是接下了。"); renderExplore();
+setEvent("布告欄上新貼了一張：<b>"+t.label+"</b>——"+t.detail+"。賞銀 "+t.reward+" 兩。揭了榜，就是接下了。"); renderExplore();
 });
 } else if(taskDone()){
 add("回布告欄交任務（賞銀 "+E.task.reward+" 兩）", false, function(){
@@ -3142,8 +3174,14 @@ startBattle();
 }
 function returnToMap(){
 if(!E) return;
-var justCleared = B && B.boss && B.boss.hp <= 0 &&!E.bossCleared;
-if(B && B.boss && B.boss.hp <= 0) E.bossCleared = true;
+var won = !!(B && B.boss && B.boss.hp <= 0);
+var lost = !!(B && B.you && B.you.hp <= 0);
+var justCleared = won && !E.bossCleared;
+if(won) E.bossCleared = true;
+/* 戰鬥結果帶回江湖：贏了照剩餘氣血，輸了被抬回客棧（回一半） */
+if(won) E.hp = Math.max(1, Math.round(B.you.hp));
+else if(lost){ E.hp = Math.ceil(E.maxHp/2); E.layer = "town"; E.x = 10; E.y = 1; E.visited[KEY_INN] = true; }
+else E.hp = Math.max(1, Math.round(B.you.hp));
 selMode = E.prevMode || "party";
 fromMap = false;
 mpTeamMate = null;
@@ -3158,6 +3196,8 @@ setEvent("韓魁已經敗落，黑風寨平定。回青石鎮的路上，連風�
 }
 } else if(E.bossCleared){
 setEvent("黑風寨早已平定，寨門口只剩風吹匾額的聲音。");
+} else if(lost){
+setEvent("眼前一黑——再醒來時，你躺在悅來客棧的床上。掌櫃的說，是山腳的樵夫把你抬下來的。氣血恢復一半，韓魁還在寨裡磨刀。");
 } else {
 setEvent("你退回寨門前喘口氣。韓魁還在裡面磨刀——調息好了，就再上。");
 }
@@ -3181,7 +3221,7 @@ var MP = { client:null, room:null, connected:false,
 id:"p"+Math.random().toString(36).slice(2,9), peers:{}, hbTimer:null,
 sparFrom:null, bossFrom:null, sparWith:null};
 var mpTeamMate = null;
-function mpTopic(suffix){ return "wuxia-jianghu-simple-v1/"+MP.room+"/"+suffix;}
+function mpTopic(suffix){ return "wuxia-jianghu-simple-v1/"+String(MP.room||"").replace(/[^A-Z0-9]/g,"")+"/"+suffix;}
 function mpMyName(){ var v = ($("mp-name").value||"").trim(); return v || "無名俠客";}
 function mpStatus(txt){ var el = $("mp-status"); if(el) el.textContent = txt;}
 /* 同房玩家傳來的字串一律先清洗／跳脫，才進 innerHTML（公開 broker 上任何人都能進房） */
@@ -3264,6 +3304,7 @@ startBattle();
 function mpHandleEvent(msg){
 if(!msg || msg.fromId===MP.id) return;
 msg.fromName = mpCleanName(msg.fromName);
+if(!SECTS[msg.fromSect]) msg.fromSect = "gai";   /* 防墨意訊息：無效門派鍵不再炸掉訊息處理器 */
 if(typeof msg.text==="string") msg.text = escHtml(msg.text);
 if(typeof msg.reason==="string") msg.reason = escHtml(msg.reason);
 if(msg.type==="spar-invite" && msg.toId===MP.id){
@@ -3327,8 +3368,8 @@ mpStatus("連線套件載入失敗（網路問題）——單人模式照常遊�
 return;
 }
 mpDisconnect(true);
-MP.room = room;
-mpStatus("連線中……房號 "+room);
+MP.room = String(room||"").toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,12) || "0000";
+mpStatus("連線中……房號 "+MP.room);
 var client;
 try{
 client = mqtt.connect("wss://broker.emqx.io:8084/mqtt", {
