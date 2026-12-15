@@ -1,0 +1,11 @@
+{
+  "name": "wuxia-jianghu-art-tools",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "art:build": "node art/build.mjs"
+  },
+  "devDependencies": {
+    "sharp": "^0.34.0"
+  }
+}
